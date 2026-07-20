@@ -1,0 +1,315 @@
+/* =========================================================
+   Modern Retro Snake Game — style.css
+   Dark neon arcade theme, glassmorphism panels, glow effects
+   ========================================================= */
+
+/* ---------- CSS Custom Properties (theme tokens) ---------- */
+:root {
+  --color-bg: #05060a;
+  --color-neon-green: #39ff14;
+  --color-neon-green-dim: #1f9e0c;
+  --color-neon-cyan: #28e6ff;
+  --color-neon-red: #ff3860;
+  --color-text: #e8ffe8;
+  --color-text-dim: #9db3a8;
+
+  --panel-bg: rgba(15, 20, 30, 0.55);
+  --panel-border: rgba(57, 255, 20, 0.55);
+  --panel-blur: 10px;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+
+  --font-retro: 'Press Start 2P', 'Courier New', monospace;
+
+  --transition-fast: 0.18s ease;
+  --transition-med: 0.35s ease;
+}
+
+/* ---------- Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #10151f 0%, var(--color-bg) 70%);
+  color: var(--color-text);
+  font-family: var(--font-retro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 12px;
+  overflow-x: hidden;
+}
+
+/* ---------- Layout wrapper ---------- */
+.game-wrapper {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- Header ---------- */
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.logo {
+  width: min(260px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.55));
+  animation: float 4s ease-in-out infinite;
+}
+
+.game-title {
+  font-size: clamp(0.65rem, 2.4vw, 0.95rem);
+  letter-spacing: 2px;
+  color: var(--color-neon-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.7);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- Scoreboard (glassmorphism) ---------- */
+.scoreboard {
+  width: 100%;
+}
+
+.score-panel-bg {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)) ,
+    var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.15), inset 0 0 20px rgba(57,255,20,0.05);
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 0.5rem;
+  color: var(--color-text-dim);
+  letter-spacing: 1px;
+}
+
+.score-value {
+  font-size: 1rem;
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 6px rgba(40, 230, 255, 0.8);
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
+  outline: none;
+}
+
+/* ---------- Game stage ---------- */
+.game-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-neon-green);
+  box-shadow:
+    0 0 12px rgba(57, 255, 20, 0.55),
+    0 0 30px rgba(57, 255, 20, 0.25),
+    inset 0 0 25px rgba(0, 0, 0, 0.6);
+  background: #0a0c14;
+  image-rendering: pixelated;
+}
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(3, 4, 8, 0.72);
+  opacity: 1;
+  transition: opacity var(--transition-med);
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 26px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  max-width: 88%;
+  animation: pop-in var(--transition-med);
+}
+
+.game-over-panel-bg {
+  border-color: rgba(255, 56, 96, 0.65);
+  box-shadow: 0 0 20px rgba(255, 56, 96, 0.35);
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.overlay-panel h2 {
+  font-size: 0.9rem;
+  color: var(--color-neon-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.7);
+}
+
+.game-over-panel-bg h2 {
+  color: var(--color-neon-red);
+  text-shadow: 0 0 8px rgba(255, 56, 96, 0.7);
+}
+
+.overlay-text {
+  font-size: 0.6rem;
+  line-height: 1.8;
+  color: var(--color-text-dim);
+}
+
+.overlay-text span {
+  color: var(--color-neon-cyan);
+}
+
+/* ---------- Image buttons (start / restart) ---------- */
+.img-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+}
+
+.img-button img {
+  width: 160px;
+  max-width: 60vw;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.5));
+}
+
+.img-button:hover img,
+.img-button:focus-visible img {
+  filter: drop-shadow(0 0 16px rgba(57, 255, 20, 0.9));
+}
+
+.img-button:hover,
+.img-button:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  outline: none;
+}
+
+.img-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---------- Controls footer ---------- */
+.controls-info {
+  text-align: center;
+}
+
+.controls-info p {
+  font-size: 0.55rem;
+  color: var(--color-text-dim);
+  line-height: 2;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-retro);
+  font-size: 0.5rem;
+  color: var(--color-neon-green);
+}
+
+/* ---------- Game-over shake animation (applied via JS) ---------- */
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 480px) {
+  .score-label { font-size: 0.42rem; }
+  .score-value { font-size: 0.85rem; }
+  .game-title { letter-spacing: 1px; }
+}
+
+@media (max-width: 340px) {
+  .icon-btn { width: 34px; height: 34px; }
+}
