@@ -8,6 +8,7 @@ A fully playable, modern take on the classic Snake game — built entirely from 
 ![No Frameworks](https://img.shields.io/badge/Frameworks-None-success)
 
 ---
+Link: snake-game-beige-kappa.vercel.app
 
 ## ✨ Features
 
