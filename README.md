@@ -1,5 +1,4 @@
-<img width="815" height="735" alt="image" src="https://github.com/user-attachments/assets/56126144-fdb7-4722-a13e-a445d41526bf" /># 🐍 Modern Retro Snake Game
-
+# METRO SNAKE GAME
 A fully playable, modern take on the classic Snake game — built entirely from scratch with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6)**. No frameworks, no game engines, no libraries. Just the Canvas API and clean, hand-written code.
 
 ![Made with HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
@@ -127,6 +126,7 @@ No build step, no `npm install`, no dependencies. It just runs.
 - [ ] Power-ups (e.g., temporary invincibility, slow-motion)
 
 ---
+<img width="815" height="735" alt="image" src="https://github.com/user-attachments/assets/56126144-fdb7-4722-a13e-a445d41526bf" /># 🐍 Modern Retro Snake Game
 
 ## 📄 License
 
