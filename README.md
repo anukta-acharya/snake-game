@@ -1,4 +1,4 @@
-# 🐍 Modern Retro Snake Game
+<img width="815" height="735" alt="image" src="https://github.com/user-attachments/assets/56126144-fdb7-4722-a13e-a445d41526bf" /># 🐍 Modern Retro Snake Game
 
 A fully playable, modern take on the classic Snake game — built entirely from scratch with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6)**. No frameworks, no game engines, no libraries. Just the Canvas API and clean, hand-written code.
 
@@ -27,17 +27,6 @@ Link: snake-game-beige-kappa.vercel.app
 - 📱 **Fully responsive** — scales cleanly from desktop down to small mobile screens
 - 🧼 **Clean, commented, framework-free code** organized into small, single-purpose functions
 
----
-
-## 📸 Screenshots
-
-> Add your own gameplay screenshots/GIFs here after running the game locally, e.g.:
->
-> `![Start Screen](docs/screenshot-start.png)`
-> `![Gameplay](docs/screenshot-gameplay.png)`
-> `![Game Over](docs/screenshot-gameover.png)`
-
----
 
 ## 📁 Folder Structure
 
